@@ -2,7 +2,7 @@
 
 A collection of Postman API assertions and validation tests created for learning and practicing API testing.
 
-## Covered Assertions
+### Covered Assertions
 
 * Status code validation
 * Response time validation
@@ -12,7 +12,7 @@ A collection of Postman API assertions and validation tests created for learning
 * Response body validation
 * Object field count validation
 
-## Negative Testing
+### Negative Testing
 
 The collection also includes negative test scenarios such as:
 
@@ -21,11 +21,11 @@ The collection also includes negative test scenarios such as:
 * Validation error responses
 * Error message verification
 
-## Tools Used
+### Tools Used
 
 * Postman
 * JavaScript (Postman Test Scripts)
 
-## Notes
+### Notes
 
 All assertions and validations in this collection were written manually as part of API testing practice and learning.
