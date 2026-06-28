@@ -1,0 +1,197 @@
+{
+  "info": {
+    "_postman_id": "c92e4603-774b-44a2-9257-c58d9f2a4dd9",
+    "name": "API Assertions Suite",
+    "description": "This collection demonstrates:\n\n- Status code validation\n    \n- Response body validation\n    \n- Data type validation\n    \n- Response time validation\n    \n- Field existence validation\n    \n- Required field validation\n    \n- Negative testing scenarios",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "29629244",
+    "_collection_link": "https://go.postman.co/collection/29629244-c92e4603-774b-44a2-9257-c58d9f2a4dd9?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "GET users - response validations",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"Status code should returns 200\", function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "",
+              "pm.test(\"User id should exists in response\", function () {",
+              "    let response = pm.response.json();",
+              "    pm.expect(response[0].id).to.exist;",
+              "});",
+              "",
+              "pm.test(\"User name should exists in response\", function()",
+              "{",
+              "    let response = pm.response.json();",
+              "    pm.expect(response[0].name).to.exist;",
+              "",
+              "});",
+              "",
+              "pm.test(\"Name field value should eql to Sadiq Hussain\", function()",
+              "{",
+              "    let response = pm.response.json();",
+              "    pm.expect(response[0].name).to.eql(\"Sadiq Hussain\");",
+              "",
+              "});",
+              "",
+              "",
+              "pm.test(\"Email field value should eql to sadiq@gmail.com\", function()",
+              "{",
+              "    let response = pm.response.json();",
+              "    pm.expect(response[0].email).to.eql(\"sadiq@gmail.com\");",
+              "",
+              "});",
+              "",
+              "pm.test(\"User age should exists in response\", function ()",
+              "{",
+              "    let response = pm.response.json();",
+              "    pm.expect(response[0].age).to.exist;",
+              "",
+              "})",
+              "",
+              "pm.test(\"Age field value should eql to 45\", function()",
+              "{",
+              "    let response = pm.response.json();",
+              "    pm.expect(response[0].age).to.eql(\"45\");",
+              "",
+              "});",
+              "",
+              "pm.test(\"Total users length should eql to 1\", function()",
+              "{",
+              "    let response = pm.response.json();",
+              "    pm.expect(response.length).to.eql(1);",
+              "",
+              "});",
+              "",
+              "pm.test(\"Response body contains 4 fields\", function()",
+              "{",
+              "    let response = pm.response.json();",
+              "    pm.expect(Object.keys(response[0]).length).to.eql(4);",
+              "",
+              "});",
+              "",
+              "",
+              "pm.test(\"Id should returns in number\", function()",
+              "{",
+              "    let response = pm.response.json();",
+              "    pm.expect(typeof response[0].id).to.eql(\"number\");",
+              "",
+              "});",
+              "",
+              "",
+              "pm.test(\"Name should returns in string\", function()",
+              "{",
+              "    let response = pm.response.json();",
+              "    pm.expect(typeof response[0].name).to.eql(\"string\");",
+              "",
+              "});",
+              "",
+              "pm.test(\"Response time should returns in less than 500 ms\", function () {",
+              "    pm.expect(pm.response.responseTime).to.be.below(500);",
+              "});",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              ""
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "protocolProfileBehavior": {
+        "disableBodyPruning": true
+      },
+      "request": {
+        "method": "GET",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": ""
+        },
+        "url": {
+          "raw": "http://localhost:3001/users",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "3001",
+          "path": [
+            "users"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "POST users - negative testing",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"Status code should return 400\", function ()\r",
+              "{\r",
+              "    pm.response.to.have.status(400);\r",
+              "\r",
+              "})\r",
+              "\r",
+              "\r",
+              "pm.test(\"Response should returns the correct message\", function ()\r",
+              "{\r",
+              "    let response = pm.response.json ();\r",
+              "    pm.expect(response.message).to.eql(\"Name and email are required\");\r",
+              "});\r",
+              "\r",
+              "/*\r",
+              "pm.test(\"Response should returns the correct message\", function ()\r",
+              "{\r",
+              "    let response = pm.response.json ();\r",
+              "    pm.expect(response.message).to.eql(\"Email is required\");\r",
+              "});\r",
+              "*/\r",
+              ""
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:3001/users",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "3001",
+          "path": [
+            "users"
+          ]
+        }
+      },
+      "response": []
+    }
+  ]
+}
