@@ -192,6 +192,314 @@
         }
       },
       "response": []
+    },
+    {
+      "name": "Create user",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"name\": \"Sami Khalil\",\r\n    \"email\": \"sami@gmail.com\",\r\n    \"age\": 19\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:3001/users",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "3001",
+          "path": [
+            "users"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "http://localhost:3001/users/1782584421156",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:3001/users/1782668423574",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "3001",
+          "path": [
+            "users",
+            "1782668423574"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "PUT user - response validations",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"Status code should returns 200\", function ()\r",
+              "{\r",
+              "    pm.response.to.have.status(200);\r",
+              "\r",
+              "});\r",
+              "\r",
+              "\r",
+              "pm.test(\"Response should return correct message\", function ()\r",
+              "{\r",
+              "    let response = pm.response.json();\r",
+              "    pm.expect(response.message).to.eql(\"User updated successfully\");\r",
+              "\r",
+              "});\r",
+              "\r",
+              "pm.test(\"Response should return user's updated name\", function ()\r",
+              "{\r",
+              "    let response = pm.response.json();\r",
+              "    pm.expect(response.user.name).to.eql(\"Adison Shell\");\r",
+              "\r",
+              "});\r",
+              "\r",
+              "pm.test(\"Response should return user's updated email\", function ()\r",
+              "{\r",
+              "    let response = pm.response.json();\r",
+              "    pm.expect(response.user.email).to.eql(\"adison32@gmail.com\");\r",
+              "\r",
+              "});\r",
+              "\r",
+              "pm.test(\"Response should return user's updated age\", function ()\r",
+              "{\r",
+              "    let response = pm.response.json();\r",
+              "    pm.expect(response.user.age).to.eql(31);\r",
+              "\r",
+              "});"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "method": "PUT",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"name\": \"Adison Shell\",\r\n    \"email\": \"adison32@gmail.com\",\r\n    \"age\": 31\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:3001/users/1782647644962",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "3001",
+          "path": [
+            "users",
+            "1782647644962"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "PUT user - positive testing",
+      "request": {
+        "method": "PUT",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"name\": \"Abdul Hamid Han\",\r\n    \"email\": \"abdulhameed32@gmail.com\",\r\n    \"age\": 38,\r\n    \"role\": \"user\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:3001/users/1782671354239",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "3001",
+          "path": [
+            "users",
+            "1782671354239"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "PATCH user - negative testing",
+      "request": {
+        "method": "PATCH",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"name\": \"Abdul Hameed Haan\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:3001/users/1782703625651",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "3001",
+          "path": [
+            "users",
+            "1782703625651"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "PATCH user - negative testing",
+      "request": {
+        "method": "PATCH",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"name\": \"\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:3001/users/1782708465319",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "3001",
+          "path": [
+            "users",
+            "1782708465319"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "DEL user - negative testing",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:3001/users/1782709213024",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "3001",
+          "path": [
+            "users",
+            "1782709213024"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "PATCH user - response validations",
+      "request": {
+        "method": "PATCH",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"age\": 39\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:3001/users/1782708465319",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "3001",
+          "path": [
+            "users",
+            "1782708465319"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "GET user after delete",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:3001/users/1782709213024",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "3001",
+          "path": [
+            "users",
+            "1782709213024"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "GET user - positive testing",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:3001/users/1782871119688",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "3001",
+          "path": [
+            "users",
+            "1782871119688"
+          ]
+        }
+      },
+      "response": []
     }
   ]
 }
